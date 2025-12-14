@@ -1,0 +1,171 @@
+{% extends "layout.html" %}
+{% block title %}My Profile{% endblock %}
+
+{% block background_video %}
+<video id="videoPlayer" class="bg-video" autoplay muted playsinline></video>
+
+<script>
+const videos = [
+    "{{ url_for('static', filename='videos/video1.mp4') }}",
+    "{{ url_for('static', filename='videos/video2.mp4') }}",
+    "{{ url_for('static', filename='videos/video3.mp4') }}",
+    "{{ url_for('static', filename='videos/video4.mp4') }}",
+    "{{ url_for('static', filename='videos/video5.mp4') }}"
+];
+
+let index = 0;
+let player;
+
+document.addEventListener("DOMContentLoaded", () => {
+    player = document.getElementById("videoPlayer");
+    loadVideo(index);
+
+    player.addEventListener("ended", () => {
+        index = (index + 1) % videos.length;
+        loadVideo(index);
+    });
+});
+
+function loadVideo(i) {
+    player.src = videos[i];
+    player.load();
+    player.play().catch(err => console.log("Autoplay blocked:", err));
+}
+</script>
+{% endblock %}
+
+{% block content %}
+
+<h1 class="section-title">My Profile</h1>
+
+<div class="glass-box" style="padding: 25px; margin-bottom: 30px;">
+    <h2 style="margin-bottom: 15px;">Account Information</h2>
+
+    {% if current_user.image_file %}
+        <img src="{{ url_for('static', filename='profile_pics/' ~ current_user.image_file) }}"
+             alt="Profile Picture"
+             style="width:130px; height:130px; border-radius:50%; object-fit:cover; margin-bottom:15px;">
+    {% endif %}
+
+    <p><strong>Username:</strong> {{ current_user.username }}</p>
+    <p><strong>Email:</strong> {{ current_user.email }}</p>
+    <p><strong>Course:</strong> {{ current_user.course or "Not set" }}</p>
+    <p><strong>Bio:</strong> {{ current_user.bio or "No bio added." }}</p>
+
+    <!-- NEW: SKILLS SECTION -->
+    <p><strong>Skilled in using:</strong></p>
+
+    {% if current_user.skills %}
+        <div style="margin-bottom: 10px;">
+            {% for skill in current_user.skills.split(',') %}
+                <span style="
+                    background:#222;
+                    padding:6px 12px;
+                    border-radius:6px;
+                    margin-right:6px;
+                    display:inline-block;
+                    font-size:14px;
+                    border:1px solid #444;">
+                    {{ skill.strip() }}
+                </span>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p style="opacity:0.7;">Python, HTML, CSS</p>
+    {% endif %}
+
+    <button class="btn" onclick="openProfileModal()" style="margin-top: 20px;">
+        Edit Profile
+    </button>
+</div>
+
+<!-- EDIT PROFILE MODAL -->
+<div id="profileModal" class="modal-overlay" style="display:none;">
+    <div class="modal-box">
+
+        <h2>Edit Profile</h2>
+
+        <form action="{{ url_for('edit_profile') }}" method="POST" enctype="multipart/form-data">
+
+            {% if current_user.image_file %}
+                <img src="{{ url_for('static', filename='profile_pics/' ~ current_user.image_file) }}"
+                     alt="Profile picture"
+                     style="width:120px; height:120px; border-radius:10px; object-fit:cover; margin-bottom:15px;">
+            {% endif %}
+
+            <label>Profile Picture</label>
+            <input type="file" name="image_file" accept="image/*">
+
+            <label>Username</label>
+            <input type="text" name="username" value="{{ current_user.username }}" required>
+
+            <label>Email</label>
+            <input type="email" name="email" value="{{ current_user.email }}" required>
+
+            <label>Course</label>
+            <input type="text" name="course" value="{{ current_user.course or '' }}">
+
+            <label>Bio</label>
+            <textarea name="bio" rows="4">{{ current_user.bio or '' }}</textarea>
+
+            <!-- NEW: SKILLS INPUT -->
+            <label>Skilled in using: (comma separated)</label>
+            <textarea name="skills" rows="3" placeholder="e.g. Python, Photoshop, Web Design">{{ current_user.skills or '' }}</textarea>
+
+            <div style="margin-top:20px; display:flex; gap:12px;">
+                <button class="btn" type="submit">Save</button>
+                <button type="button" class="btn" style="background:#444;" onclick="closeProfileModal()">Cancel</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- ===============================
+     MY PROJECTS
+================================ -->
+<h2 class="section-title">My Projects</h2>
+
+{% if projects|length == 0 %}
+    <p style="opacity: 0.7;">You haven't added any projects yet.</p>
+{% else %}
+<div class="project-grid">
+    {% for p in projects %}
+    <div class="project-card">
+
+        {% if p.image_file %}
+            <img src="{{ url_for('static', filename='uploads/' ~ p.image_file) }}" alt="Project image">
+        {% else %}
+            <div class="no-img">No Image</div>
+        {% endif %}
+
+        <div style="padding: 15px;">
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.description or "No description provided." }}</p>
+
+            <div style="margin-top: 12px; display:flex; gap:10px;">
+                <a class="btn" href="{{ url_for('edit_project', id=p.id) }}">Edit</a>
+
+                <form method="POST" action="{{ url_for('delete_project', id=p.id) }}"
+                      onsubmit="return confirm('Delete this project?');">
+                    <button class="btn" style="background:#ff4b6e;">Delete</button>
+                </form>
+            </div>
+
+        </div>
+
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<script>
+function openProfileModal() {
+    document.getElementById("profileModal").style.display = "flex";
+}
+function closeProfileModal() {
+    document.getElementById("profileModal").style.display = "none";
+}
+</script>
+
+{% endblock %}

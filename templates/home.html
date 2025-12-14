@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+{% block title %}Home{% endblock %}
+
+{% block background_video %}
+<video id="videoPlayer" class="bg-video" autoplay muted playsinline></video>
+
+<script>
+const videos = [
+    "{{ url_for('static', filename='videos/video1.mp4') }}",
+    "{{ url_for('static', filename='videos/video2.mp4') }}",
+    "{{ url_for('static', filename='videos/video3.mp4') }}",
+    "{{ url_for('static', filename='videos/video4.mp4') }}",
+    "{{ url_for('static', filename='videos/video5.mp4') }}"
+];
+
+let index = 0;
+const player = document.getElementById("videoPlayer");
+
+function loadVideo(i) {
+    player.src = videos[i];
+    player.load();
+    player.play().catch(err => console.log("Autoplay blocked:", err));
+}
+
+player.addEventListener("ended", () => {
+    index = (index + 1) % videos.length;
+    loadVideo(index);
+});
+
+document.addEventListener("DOMContentLoaded", () => loadVideo(index));
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="home-container">
+    <h1 class="home-title">Student Portfolios</h1>
+    <p class="home-subtitle">Where achievements are stored and remembered</p>
+    <a class="btn home-btn" href="{{ url_for('register') }}">Get Started</a>
+</div>
+{% endblock %}

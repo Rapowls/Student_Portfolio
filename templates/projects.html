@@ -1,0 +1,104 @@
+{% extends "layout.html" %}
+{% block title %}Projects{% endblock %}
+
+{% block background_video %}
+<video id="videoPlayer" class="bg-video" autoplay muted playsinline></video>
+
+<script>
+const videos = [
+    "{{ url_for('static', filename='videos/video1.mp4') }}",
+    "{{ url_for('static', filename='videos/video2.mp4') }}",
+    "{{ url_for('static', filename='videos/video3.mp4') }}",
+    "{{ url_for('static', filename='videos/video4.mp4') }}",
+    "{{ url_for('static', filename='videos/video5.mp4') }}"
+];
+
+let index = 0;
+let player;
+
+document.addEventListener("DOMContentLoaded", () => {
+    player = document.getElementById("videoPlayer");
+    loadVideo(index);
+
+    player.addEventListener("ended", () => {
+        index = (index + 1) % videos.length;
+        loadVideo(index);
+    });
+});
+
+function loadVideo(i) {
+    player.src = videos[i];
+    player.load();
+    player.play().catch(err => console.log("Autoplay blocked:", err));
+}
+</script>
+{% endblock %}
+
+{% block content %}
+
+<!-- ADD PROJECT SECTION -->
+<div class="add-project-container">
+
+    <h1 class="add-project-title">Add New Project</h1>
+
+    <form method="POST" enctype="multipart/form-data" class="add-project-form">
+
+        <label class="form-label">Title</label>
+        <input type="text" name="title" required class="form-input">
+
+        <label class="form-label">Description</label>
+        <textarea name="description" class="form-textarea"></textarea>
+
+        <label class="form-label">Project Image</label>
+        <input type="file" name="image" accept="image/*" class="form-file">
+
+        <button type="submit" class="add-btn">Add Project</button>
+
+    </form>
+</div>
+
+<!-- LIST OF PROJECTS -->
+<section class="project-list-section">
+
+    <h2 class="section-title">Your Projects</h2>
+
+    <div class="project-grid">
+
+        {% for p in projects %}
+
+        <div class="project-card">
+
+            <div class="project-image">
+                {% if p.image_file %}
+                    <img src="{{ url_for('static', filename='uploads/' + p.image_file) }}" alt="{{ p.title }}">
+                {% else %}
+                    <div class="no-img">No Image</div>
+                {% endif %}
+            </div>
+
+            <div class="project-info">
+                <h3>{{ p.title }}</h3>
+                <p class="project-desc">{{ p.description }}</p>
+                <p class="project-date">{{ p.date_posted.strftime('%Y-%m-%d') }}</p>
+            </div>
+
+            <div class="project-actions">
+                <a href="{{ url_for('edit_project', id=p.id) }}" class="edit-btn">Edit</a>
+                <a href="{{ url_for('delete_project', id=p.id) }}"
+                   onclick="return confirm('Delete?')"
+                   class="delete-btn">
+                    Delete
+                </a>
+            </div>
+
+        </div>
+
+        {% else %}
+            <p class="no-projects">You have no projects yet.</p>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

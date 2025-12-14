@@ -1,0 +1,75 @@
+{% extends "layout.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="admin-header">
+    <h1>Admin Dashboard</h1>
+    <p>Manage users and oversee all portfolio projects.</p>
+</div>
+
+<!-- USERS SECTION -->
+<section class="admin-section glass-box admin-card">
+    <h2 class="admin-section-title">Users</h2>
+
+    {% if users|length == 0 %}
+        <p class="empty">No users registered yet.</p>
+    {% else %}
+    <div class="table-wrapper">
+        <table class="styled-table admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Course</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td>{{ u.id }}</td>
+                    <td>{{ u.username }}</td>
+                    <td>{{ u.email }}</td>
+                    <td>{{ u.course or '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</section>
+
+<!-- PROJECTS SECTION -->
+<section class="admin-section glass-box admin-card">
+    <h2 class="admin-section-title">All Projects</h2>
+
+    {% if projects|length == 0 %}
+        <p class="empty">No projects have been added yet.</p>
+    {% else %}
+    <div class="table-wrapper">
+        <table class="styled-table admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Owner</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for p in projects %}
+                <tr>
+                    <td>{{ p.id }}</td>
+                    <td>{{ p.title }}</td>
+                    <td>{{ p.user.username if p.user else "Unknown" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</section>
+
+{% endblock %}

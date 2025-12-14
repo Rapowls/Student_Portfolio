@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block background_video %}
+<video id="videoPlayer" class="bg-video" autoplay muted playsinline></video>
+
+<script>
+const videos = [
+    "{{ url_for('static', filename='videos/video1.mp4') }}",
+    "{{ url_for('static', filename='videos/video2.mp4') }}",
+    "{{ url_for('static', filename='videos/video3.mp4') }}",
+    "{{ url_for('static', filename='videos/video4.mp4') }}",
+    "{{ url_for('static', filename='videos/video5.mp4') }}"
+];
+
+let index = 0;
+const player = document.getElementById("videoPlayer");
+
+function loadVideo(i) {
+    player.src = videos[i];
+    player.load();
+    player.play().catch(err => console.log("Autoplay blocked:", err));
+}
+
+player.addEventListener("ended", () => {
+    index = (index + 1) % videos.length;
+    loadVideo(index);
+});
+
+document.addEventListener("DOMContentLoaded", () => loadVideo(index));
+</script>
+
+
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1>Welcome, {{ current_user.username }}!</h1>
+    <p>Your creative journey starts here.</p>
+    <a href="{{ url_for('public_portfolio', username=current_user.username) }}" class="portfolio-btn">
+        View My Public Portfolio
+    </a>
+</div>
+{% endblock %}

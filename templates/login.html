@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block title %}Login{% endblock %}
+
+
+{% block content %}
+<div class="auth-container">
+
+    <h1 class="auth-title">Login</h1>
+
+    <form method="POST" class="auth-form">
+
+        <label class="form-label">Email</label>
+        <input type="email" name="email" required class="form-input">
+
+        <label class="form-label">Password</label>
+        <input type="password" name="password" required class="form-input">
+
+        <button type="submit" class="auth-btn">Login</button>
+
+        <p class="auth-switch">
+            Don't have an account?
+            <a href="{{ url_for('register') }}">Register here</a>
+        </p>
+
+    </form>
+
+</div>
+{% endblock %}

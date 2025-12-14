@@ -1,0 +1,565 @@
+/* =========================================================
+   GLOBAL GAMING THEME — DARK, NEON, RIOT/VALORANT STYLE
+   ========================================================= */
+/* background video full-screen */
+/* Fullscreen background video */
+.bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+/* Remove all scrolling */
+
+
+:root {
+    --accent: #ff4b6e;
+    --accent-light: #ff7895;
+    --glass: rgba(255,255,255,0.06);
+    --glass-border: rgba(255,255,255,0.12);
+    --text-light: #ffffff;
+    --text-dim: rgba(255,255,255,0.75);
+    --shadow-neon: 0 0 18px rgba(255,80,110,0.55);
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --transition: 0.25s ease;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    padding-top: 75px; /* Push content below navbar */
+    background: radial-gradient(circle at top, #1a1a1d, #0e0e10, #000000);
+    color: var(--text-light);
+    animation: fadeInPage 1s ease-out;
+    background-attachment: fixed;
+    overflow-x: hidden !important;
+}
+
+html {
+    overflow-x: hidden !important;   /* Removes bottom scrollbar */
+}
+
+@keyframes fadeInPage {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* =========================================================
+   NAVBAR — Frosted Glass + Neon + DIVIDERS
+   ========================================================= */
+
+/* ================================
+   NAVBAR STRUCTURE
+================================ */
+/* NAVBAR WRAPPER */
+/* NAVBAR BAR */
+.game-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 14px 0;
+    background: rgba(20,20,25,0.65);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    z-index: 2000;
+}
+
+/* INNER CONTENT — NO max-width */
+.nav-inner {
+    width: 100%;
+    padding: 0 0px;   /* MAX pull inward */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* LEFT LOGO */
+.nav-left .nav-logo {
+    color: white;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* CENTER LINKS */
+.nav-center {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-center a {
+    color: white;
+    text-decoration: none;
+    padding: 6px 10px;
+    font-weight: 600;
+    position: relative;
+    transition: var(--transition);
+}
+
+.nav-center a:hover {
+    background: rgba(255,255,255,0.12);
+    border-radius: 8px;
+}
+
+.nav-center a::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent-light);
+    transition: width 0.25s ease;
+}
+
+.nav-center a:hover::after {
+    width: 100%;
+}
+
+/* RIGHT — Logout Button */
+.nav-right a {
+    background: #ff4b6e;
+    padding: 8px 18px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.nav-right a:hover {
+    background: #ff6d85;
+    box-shadow: 0 0 12px rgba(255, 75, 110, 0.5);
+}
+
+/* =========================================================
+   CONTENT WRAPPER — Glass Panel
+   ========================================================= */
+
+.content {
+    width: 92%;
+    max-width: 1200px;
+    margin: 100px auto 40px auto; /* Below navbar */
+    padding: 40px;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--glass-border);
+    animation: fadeIn 0.7s ease;
+}
+
+h1, h2, h3 {
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: var(--text-light);
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 8px rgba(255,255,255,0.2);
+}
+
+h2 { font-size: 32px; margin-bottom: 18px; }
+
+
+/* =========================================================
+   FORM ELEMENTS — Neon Inputs
+   ========================================================= */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+label {
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    color: white;
+    font-size: 15px;
+    transition: var(--transition);
+}
+
+textarea { min-height: 120px; }
+
+input:focus, textarea:focus {
+    border-color: var(--accent-light);
+    box-shadow: var(--shadow-neon);
+    outline: none;
+}
+
+
+/* =========================================================
+   BUTTONS — Neon Gradient
+   ========================================================= */
+
+button, .btn, .portfolio-btn {
+    display: inline-block;
+    padding: 14px 26px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    border: none;
+    border-radius: var(--radius-md);
+    color: white !important;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 0 16px rgba(255,80,110,0.5);
+    text-decoration: none;
+}
+
+button:hover, .btn:hover, .portfolio-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(255,90,120,1);
+}
+
+button:active, .btn:active {
+    transform: scale(0.96);
+}
+
+
+/* =========================================================
+   PROJECT GRID
+   ========================================================= */
+
+.project-grid, .public-project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 26px;
+    margin-top: 25px;
+}
+
+.project-card, .public-project-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius-md);
+    padding-bottom: 18px;
+    transition: 0.25s ease;
+    animation: fadeIn 0.8s ease;
+}
+
+.project-card:hover, .public-project-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255,255,255,0.12);
+}
+
+.project-card img, .public-project-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+
+/* =========================================================
+   AUTH PAGES
+   ========================================================= */
+
+.auth-container {
+    width: 90%;
+    max-width: 420px;
+    margin: 120px auto;
+    padding: 35px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(12px);
+    animation: fadeIn 0.8s ease;
+}
+
+.auth-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+
+/* Utilities */
+.text-center { text-align: center; }
+.mt-sm { margin-top: 10px; }
+.mt-md { margin-top: 20px; }
+.mt-lg { margin-top: 40px; }
+
+
+/* =========================================================
+   PUBLIC PORTFOLIO HERO SECTION
+   ========================================================= */
+
+.portfolio-hero {
+    width: 100%;
+    padding: 60px 0;
+    text-align: center;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(10px);
+    margin-bottom: 30px;
+    animation: fadeIn 0.8s ease;
+}
+
+.profile-avatar {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.avatar-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-light));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 42px;
+    font-weight: 800;
+    box-shadow: 0 0 20px rgba(255,80,110,0.6);
+}
+
+.portfolio-name {
+    font-size: 36px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.portfolio-course {
+    font-size: 18px;
+    opacity: 0.8;
+    margin-top: 6px;
+}
+
+.portfolio-bio {
+    max-width: 700px;
+    margin: 14px auto;
+    font-size: 16px;
+    opacity: 0.85;
+}
+
+.download-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 24px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    border-radius: var(--radius-md);
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 0 16px rgba(255,80,110,0.5);
+    transition: var(--transition);
+}
+
+.download-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(255,90,120,1);
+}
+
+.project-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    padding: 0 12px 10px;
+}
+
+.edit-btn, .delete-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+/* Edit Button – Neon Blue */
+.edit-btn {
+    background: linear-gradient(90deg, #3a8bff, #6cb3ff);
+    color: white;
+}
+
+.edit-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(80,160,255,0.8);
+}
+
+/* Delete Button – Neon Red */
+.delete-btn {
+    background: linear-gradient(90deg, #ff3b3b, #ff6363);
+    color: white;
+}
+
+.delete-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255,80,80,1);
+}
+
+/* ---------------------
+   ADMIN DASHBOARD
+---------------------- */
+
+.admin-header {
+    margin-bottom: 50px;
+}
+
+.admin-header h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.admin-header p {
+    opacity: 0.8;
+    font-size: 1.1rem;
+}
+
+/* Card-style sections */
+.admin-card {
+    padding: 35px;
+    margin-bottom: 60px;
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+}
+
+/* Section title */
+.admin-section-title {
+    font-size: 1.9rem;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+/* Table wrapper spacing */
+.table-wrapper {
+    margin-top: 15px;
+}
+
+/* Tables */
+.admin-table {
+    width: 100%;
+    border-spacing: 0 10px;
+}
+
+.admin-table thead th {
+    text-align: left;
+    opacity: 0.75;
+    padding-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.admin-table tbody tr {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+}
+
+.admin-table tbody tr td {
+    padding: 14px 12px;
+    font-size: 1rem;
+}
+
+/* Empty message */
+.empty {
+    opacity: 0.65;
+    font-style: italic;
+    padding: 10px 5px;
+}
+
+
+.profile-box {
+    padding: 25px;
+    margin-bottom: 40px;
+    border-radius: 18px;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.profile-form {
+    display: grid;
+    gap: 18px;
+    max-width: 500px;
+}
+
+.profile-form .form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-form label {
+    margin-bottom: 6px;
+    opacity: 0.8;
+}
+
+.profile-form input,
+.profile-form textarea {
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255,255,255,0.07);
+    color: white;
+}
+
+/* Dark solid background covering the whole screen */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.75); 
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+/* Main popup box */
+.modal-box {
+    background: #1d1d1f;              /* SOLID, NOT TRANSPARENT */
+    width: 600px;                     /* WIDER */
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.4);
+    color: white;
+}
+
+/* Inputs */
+.modal-box input,
+.modal-box textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: #2c2c2e;             /* Solid input background */
+    color: white;
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+/* Buttons row */
+.modal-box .btn {
+    padding: 10px 22px;
+    border-radius: 12px;
+}
+
